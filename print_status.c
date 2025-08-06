@@ -1,0 +1,29 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   print_status.c                                     :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: isel-kha <isel-kha@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/05/27 14:56:23 by isel-kha          #+#    #+#             */
+/*   Updated: 2025/05/31 11:35:54 by isel-kha         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "../includes/philos.h"
+
+/**
+ * print_status - Print status for each philos
+ * Return: NON Return
+ */
+void	print_status(t_philos *philo, char *msg)
+{
+	pthread_mutex_lock(philo->data->death_mutex);
+	if (!philo->data->someone_died)
+	{
+		pthread_mutex_lock(philo->data->print_mutex);
+		printf("%lld %d %s\n", get_timestamp(philo->data), philo->id, msg);
+		pthread_mutex_unlock(philo->data->print_mutex);
+	}
+	pthread_mutex_unlock(philo->data->death_mutex);
+}
